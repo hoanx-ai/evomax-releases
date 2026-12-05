@@ -1,0 +1,19 @@
+{
+  "app": "EvoMax",
+  "version": "1.0.8",
+  "force": true,
+  "notes": "EvoMax v1.0.8 — Bản phát hành thương mại chính thức cho macOS Apple Silicon: giao diện Studio 60fps, 12 bảng màu tùy biến, xuất ảnh độ phân giải cao đa định dạng, kết nối trực tiếp Photoshop / Lightroom / Capture One và cập nhật tự động an toàn từ gói cài đặt mã hóa.",
+  "platforms": {
+    "mac": {
+      "arch": "arm64",
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.0.8/EvoMax-v1.0.8-macOS.zip",
+      "sha256": "bee66a14a3be42cd24c8953b146d81563ab72963916b70d3d6fa8b5045792d4d",
+      "bytes": 52550471
+    },
+    "win": null
+  },
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.0.8/EvoMax-v1.0.8-macOS.zip",
+  "sha256": "bee66a14a3be42cd24c8953b146d81563ab72963916b70d3d6fa8b5045792d4d",
+  "bytes": 52550471,
+  "released_at": "2026-12-05T23:49:15"
+}

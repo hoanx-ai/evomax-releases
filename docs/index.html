@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EvoMax — Studio Export Workstation cho macOS Apple Silicon</title>
+  <meta name="description" content="EvoMax — Phần mềm thương mại hỗ trợ xuất ảnh chất lượng cao lên đến 8K dành cho Studio & Retoucher sử dụng Evoto trên macOS Apple Silicon." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root {
+      --accent: #00C796;
+      --accent-soft: #6AE4C4;
+      --accent-rgb: 0, 199, 150;
+      --bg: #07090D;
+      --bg-elev: #0E131B;
+      --bg-card: rgba(17, 23, 33, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F4F7FB;
+      --text-dim: #9AA6B8;
+      --text-muted: #6C788B;
+      --radius: 18px;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Studio Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 540px at 15% -5%, rgba(var(--accent-rgb), 0.16), transparent 62%),
+        radial-gradient(760px 480px at 88% 8%, rgba(var(--accent-rgb), 0.10), transparent 60%),
+        radial-gradient(640px 520px at 50% 95%, rgba(var(--accent-rgb), 0.08), transparent 65%);
+      transition: background 0.4s ease;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 13, 0.76);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.35);
+    }
+    .brand-title {
+      font-weight: 750;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-pro {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #04130E;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #05090E;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 11px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #050B0F;
+      box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.30);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(var(--accent-rgb), 0.42);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(var(--accent-rgb), 0.45);
+    }
+    .btn-sm { padding: 8px 15px; font-size: 13px; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 44px;
+      text-align: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid rgba(var(--accent-rgb), 0.34);
+      color: var(--accent-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    h1 {
+      font-size: clamp(34px, 5.4vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 900px;
+      margin: 0 auto 18px;
+    }
+    .grad-text {
+      background: linear-gradient(125deg, #FFFFFF 15%, var(--accent-soft) 68%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-dim);
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Live 12-Theme Swatch Strip */
+    .theme-strip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(14, 19, 27, 0.72);
+      border: 1px solid var(--border);
+      margin-bottom: 42px;
+    }
+    .theme-strip-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-strip-label strong { color: var(--accent-soft); }
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .swatch:hover { transform: scale(1.16); }
+    .swatch.active {
+      border-color: #FFFFFF;
+      transform: scale(1.18);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.35);
+    }
+
+    /* Hero Preview Frame */
+    .hero-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.32), rgba(255, 255, 255, 0.06) 45%, rgba(var(--accent-rgb), 0.15));
+      box-shadow: var(--shadow), 0 0 80px rgba(var(--accent-rgb), 0.14);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      cursor: zoom-in;
+    }
+    .privacy-caption {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    section { padding: 72px 0; }
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .sec-desc { color: var(--text-dim); font-size: 16px; }
+
+    /* Showcase Tabs & Grid */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-dim);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(var(--accent-rgb), 0.45); }
+    .tab-btn.active {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.18);
+    }
+
+    .showcase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .showcase-media {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #06080B;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .showcase-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .showcase-media img:hover { transform: scale(1.01); }
+    .showcase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 6px 4px;
+    }
+    .showcase-meta h3 { font-size: 18px; margin-bottom: 4px; }
+    .showcase-meta p { font-size: 14px; color: var(--text-dim); max-width: 780px; }
+
+    /* Bento Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      transform: translateY(-2px);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.30);
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--text-dim); }
+
+    /* Platform Specs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .platform-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .platform-card.ready {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      box-shadow: 0 0 42px rgba(var(--accent-rgb), 0.10);
+    }
+    .pill-ready, .pill-soon {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .pill-ready {
+      background: rgba(var(--accent-rgb), 0.18);
+      color: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.4);
+    }
+    .pill-soon {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+    .spec-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .spec-list li {
+      font-size: 14.5px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .spec-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Commercial License / Paid Notice */
+    .license-panel {
+      background: linear-gradient(150deg, rgba(var(--accent-rgb), 0.14), rgba(14, 19, 27, 0.94) 55%);
+      border: 1px solid rgba(var(--accent-rgb), 0.48);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow), 0 0 70px rgba(var(--accent-rgb), 0.12);
+    }
+    .paid-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #FDE68A;
+      margin-bottom: 28px;
+      font-size: 14.5px;
+    }
+    .paid-alert strong { color: #FEF3C7; }
+    .license-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .license-box {
+      background: rgba(7, 9, 13, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .license-box h3 { font-size: 22px; margin-bottom: 8px; }
+    .release-meta {
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-dim);
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .release-meta strong { color: var(--text); }
+    .lock-note {
+      font-size: 13px;
+      color: #FCD34D;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--accent-soft); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 10, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 14px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .license-grid { grid-template-columns: 1fr; }
+      .license-panel { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="assets/brand.png" alt="EvoMax" />
+        <span class="brand-title">EvoMax <span class="badge-pro">STUDIO 8K</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#showcase" data-i18n="nav_showcase">Giao diện</a>
+        <a href="#features" data-i18n="nav_features">Tính năng</a>
+        <a href="#platforms" data-i18n="nav_platforms">Hệ điều hành</a>
+        <a href="#license" data-i18n="nav_license">Bản quyền &amp; Mua app</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#license" class="btn btn-primary btn-sm" data-i18n="nav_buy">Mua bản quyền</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="live-pill-text">EvoMax v1.0.8 • macOS Apple Silicon • Online 24/7</span>
+        </div>
+
+        <h1>
+          <span class="grad-text" data-i18n="hero_title">Trạm Xuất Ảnh Chuyên Nghiệp Cho Studio Dùng Evoto</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Tự động đọc dự án từ Evoto theo thời gian thực, duyệt ảnh mượt 60fps, xuất độ phân giải cao lên đến 8.000 px giữ trọn hệ màu ICC gốc và chuyển thẳng sang Photoshop, Lightroom, Capture One.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#license" class="btn btn-primary" data-i18n="hero_cta_buy">💳 Mua bản quyền thương mại</a>
+          <a href="#showcase" class="btn btn-secondary" data-i18n="hero_cta_preview">🖼️ Xem giao diện thực tế</a>
+        </div>
+
+        <div class="theme-strip">
+          <div class="theme-strip-label">
+            <span data-i18n="theme_try">Trải nghiệm thử 12 bảng màu giao diện EvoMax:</span>
+            <strong id="active-theme-name">Ngọc Lục Bảo</strong>
+          </div>
+          <div class="swatches" id="theme-swatches"></div>
+        </div>
+
+        <div class="hero-frame">
+          <img src="assets/evomax-studio.png" alt="EvoMax Studio Workspace" data-zoomable />
+        </div>
+        <p class="privacy-caption" data-i18n="privacy_note">
+          * Ảnh giao diện thật của EvoMax v1.0.8. Chân dung bên trong khung làm việc là ảnh minh họa mẫu chuyên biệt — không sử dụng bất kỳ hình ảnh khách hàng thực tế nào.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Interface Showcase -->
+    <section id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="sc_kicker">Giao diện thực tế</span>
+          <h2 data-i18n="sc_title">Thiết kế chuẩn Studio — Mượt, Gọn &amp; Tập Trung Tối Đa</h2>
+          <p class="sec-desc" data-i18n="sc_desc">
+            Mọi khung làm việc được tối ưu cho màn hình độ phân giải cao trên macOS, bấm vào bất kỳ ảnh nào để phóng to xem chi tiết.
+          </p>
+        </div>
+
+        <div class="tabs" id="showcase-tabs">
+          <button type="button" class="tab-btn active" data-tab="studio" data-i18n="tab_studio">Studio 60fps &amp; Tiến trình</button>
+          <button type="button" class="tab-btn" data-tab="export" data-i18n="tab_export">Cài đặt xuất 8K &amp; Hậu kỳ</button>
+          <button type="button" class="tab-btn" data-tab="themes" data-i18n="tab_themes">12 Bảng màu Studio</button>
+          <button type="button" class="tab-btn" data-tab="splash" data-i18n="tab_splash">Khởi động &amp; Thương hiệu</button>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-media">
+            <img id="showcase-img" src="assets/evomax-studio.png" alt="EvoMax Interface" data-zoomable />
+          </div>
+          <div class="showcase-meta">
+            <div>
+              <h3 id="showcase-heading">Không gian làm việc Studio 60fps &amp; Bảng Tiến trình</h3>
+              <p id="showcase-text">Zoom mượt theo vị trí con trỏ chuột, nhấp đúp 1:1 ↔ Fit, theo dõi đồng hồ đếm ngược và tiến độ chi tiết từng ảnh ngay cạnh nút Xuất ảnh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="ft_kicker">Tính năng cốt lõi</span>
+          <h2 data-i18n="ft_title">Tối Ưu Toàn Diện Quy Trình Xuất Ảnh Studio</h2>
+          <p class="sec-desc" data-i18n="ft_desc">
+            Được phát triển riêng cho nhu cầu sản xuất cường độ cao của Studio ảnh cưới, Beauty, Thời trang và Retoucher chuyên nghiệp.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">⚡</div>
+            <h3 data-i18n="f1_t">Nhận Diện Dự Án Evoto Tức Thì</h3>
+            <p data-i18n="f1_d">Dự án mới tạo hoặc đang mở trên Evoto tự động hiện ngay ngoài cùng bên trái kèm ảnh bìa tức thì, hoạt động hoàn toàn ở chế độ chỉ đọc an toàn.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🔍</div>
+            <h3 data-i18n="f2_t">Khung Duyệt Ảnh Studio 60fps</h3>
+            <p data-i18n="f2_d">Phóng to/thu nhỏ theo con trỏ chuột (⌘/⌥/Ctrl + cuộn hoặc Trackpad pinch), kéo tay mượt ở 1:1, trọn bộ phím tắt macOS và bảng tra cứu nhanh.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🖼️</div>
+            <h3 data-i18n="f3_t">Xuất Đa Định Dạng Lên Đến 8K</h3>
+            <p data-i18n="f3_d">Hỗ trợ JPEG lên đến 8.000 px, TIFF in ấn A4/A3 (300 ppi) và PNG không nén; giữ nguyên hệ màu ICC gốc hoặc chuyển sang sRGB / Display P3 / Adobe RGB.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🔗</div>
+            <h3 data-i18n="f4_t">Chuyển Thẳng Phần Mềm Hậu Kỳ</h3>
+            <p data-i18n="f4_d">Mở ngay bộ ảnh vừa xuất bằng Adobe Photoshop, Adobe Lightroom, Capture One hoặc Finder chỉ với một cú bấm ngay trong bảng Cài đặt xuất.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">📊</div>
+            <h3 data-i18n="f5_t">Quản Lý Tiến Trình Trực Quan</h3>
+            <p data-i18n="f5_d">Bảng Tiến trình riêng biệt cho nhóm Đang xuất và Đã xuất, có đồng hồ đếm ngược trực tiếp, thanh tiến độ từng ảnh và mở nhanh thư mục thành phẩm.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🎨</div>
+            <h3 data-i18n="f6_t">12 Bảng Màu &amp; Tự Động Cập Nhật</h3>
+            <p data-i18n="f6_d">Cá nhân hóa 12 tông màu đồng bộ toàn bộ ứng dụng từ lần mở đầu tiên, kết hợp cơ chế tự động kiểm tra, xác thực chữ ký và nâng cấp trực tiếp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Support -->
+    <section id="platforms">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="pl_kicker">Nền tảng &amp; Cấu hình</span>
+          <h2 data-i18n="pl_title">Tối Ưu Nguyên Bản Cho Phần Cứng Studio</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="platform-card ready">
+            <span class="pill-ready" data-i18n="mac_pill">✓ ĐANG PHÁT HÀNH CHÍNH THỨC</span>
+            <h3>macOS — Apple Silicon</h3>
+            <p class="sec-desc" style="font-size:14.5px; margin-top:6px;" data-i18n="mac_sub">
+              Kiến trúc arm64 nguyên bản cho dòng chip Apple M-Series, đóng gói khép kín thành một bộ cài đặt duy nhất.
+            </p>
+            <ul class="spec-list">
+              <li data-i18n="mac_s1">macOS 14.0 (Sonoma) trở lên</li>
+              <li data-i18n="mac_s2">Chip Apple Silicon M1 / M2 / M3 / M4 Series</li>
+              <li data-i18n="mac_s3">Khuyến nghị từ 16 GB RAM trở lên cho xử lý hàng loạt 8K</li>
+              <li data-i18n="mac_s4">Không cần cài thêm Python, Homebrew hay môi trường phụ</li>
+              <li data-i18n="mac_s5">Tự động cập nhật phiên bản mới ngay bên trong ứng dụng</li>
+            </ul>
+          </div>
+
+          <div class="platform-card">
+            <span class="pill-soon" data-i18n="win_pill">🚧 SẮP RA MẮT</span>
+            <h3>Windows (64-bit)</h3>
+            <p class="sec-desc" style="font-size:14.5px; margin-top:6px;" data-i18n="win_sub">
+              Đang trong giai đoạn phát triển &amp; kiểm thử — sẽ ra mắt ngay sau khi phiên bản macOS hoàn thiện toàn diện.
+            </p>
+            <ul class="spec-list">
+              <li data-i18n="win_s1">Windows 11 (64-bit) với tối ưu tăng tốc GPU</li>
+              <li data-i18n="win_s2">Đồng bộ đầy đủ 12 bảng màu &amp; giao diện Studio 60fps</li>
+              <li data-i18n="win_s3">Giữ nguyên trải nghiệm xuất ảnh đa định dạng &amp; ICC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial Paid License & Protected Download -->
+    <section id="license">
+      <div class="container">
+        <div class="license-panel">
+          <div class="sec-head" style="margin-bottom: 26px;">
+            <span class="sec-kicker" data-i18n="lic_kicker">Bản quyền thương mại</span>
+            <h2 data-i18n="lic_title">Mua Phần Mềm EvoMax Bản Quyền</h2>
+            <p class="sec-desc" data-i18n="lic_sub">
+              Sản phẩm thương mại phát triển dành riêng cho Studio &amp; Retoucher chuyên nghiệp.
+            </p>
+          </div>
+
+          <div class="paid-alert">
+            <span style="font-size:20px; line-height:1;">🔒</span>
+            <div data-i18n="paid_banner">
+              <strong>Lưu ý quan trọng — Phần mềm có trả phí:</strong> EvoMax <strong>không phải phần mềm miễn phí</strong>. Để sử dụng ứng dụng, quý khách cần thanh toán mua bản quyền hợp lệ để được cấp <strong>mật khẩu giải nén bộ cài đặt (.zip → .pkg)</strong>, kích hoạt sử dụng và nhận đầy đủ các bản cập nhật tự động sau này.
+            </div>
+          </div>
+
+          <div class="license-grid">
+            <div class="license-box">
+              <div>
+                <h3 data-i18n="buy_title">💳 Quyền lợi khi mua bản quyền</h3>
+                <p style="color:var(--text-dim); font-size:14.5px;" data-i18n="buy_desc">
+                  Trang bị một lần cho quy trình xuất ảnh Studio chuyên nghiệp, tiết kiệm hàng giờ hậu kỳ mỗi ngày.
+                </p>
+                <ul class="spec-list">
+                  <li data-i18n="buy_b1">Cấp mật khẩu mở khóa bộ cài đặt chính thức (.zip → EvoMax Installer .pkg)</li>
+                  <li data-i18n="buy_b2">Mở khóa trọn bộ tính năng xuất 8K, hệ màu ICC &amp; 12 bảng màu giao diện</li>
+                  <li data-i18n="buy_b3">Tự động cập nhật phiên bản mới bảo mật ngay trong ứng dụng</li>
+                  <li data-i18n="buy_b4">Hỗ trợ cài đặt &amp; kỹ thuật trực tiếp 1-1 cho Studio</li>
+                </ul>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a href="https://github.com/hoanx-ai/evomax-releases" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_contact">
+                  📩 Liên hệ mua bản quyền
+                </a>
+              </div>
+            </div>
+
+            <div class="license-box">
+              <div>
+                <h3 data-i18n="dl_title">📦 Dành cho khách hàng đã mua</h3>
+                <p style="color:var(--text-dim); font-size:14px; margin-bottom:14px;" data-i18n="dl_desc">
+                  Tải gói cài đặt macOS chính thức dạng nén bảo mật (.zip). Giải nén bằng mật khẩu đã nhận khi mua bản quyền để chạy tệp cài đặt <code>.pkg</code>.
+                </p>
+                <div class="release-meta">
+                  <div><strong data-i18n="lbl_ver">Phiên bản mới nhất:</strong> <span id="rel-version">v1.0.8</span></div>
+                  <div><strong data-i18n="lbl_pkg">Định dạng gói:</strong> <code id="rel-pkg-name">EvoMax-v1.0.8-macOS.zip</code> (<span id="rel-size">~50 MB</span>)</div>
+                  <div><strong data-i18n="lbl_inside">Bên trong:</strong> <span data-i18n="lbl_inside_val">Trình cài đặt macOS (.pkg)</span></div>
+                  <div><strong data-i18n="lbl_notes">Ghi chú:</strong> <span id="rel-notes">Bản phát hành thương mại chính thức cho macOS Apple Silicon.</span></div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a id="rel-download-btn" href="https://github.com/hoanx-ai/evomax-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_dl">
+                  🔐 Tải gói cài đặt (.zip bảo mật)
+                </a>
+                <p class="lock-note" data-i18n="lock_note">
+                  * Tệp .zip được khóa bằng mật khẩu. Khách hàng đã cài đặt sẵn sẽ được tự động nâng cấp ngay trong ứng dụng mà không cần tải lại thủ công.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>EvoMax Studio Workstation</strong> — Commercial Paid Software. All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="https://github.com/hoanx-ai/evomax-releases" target="_blank" rel="noopener">GitHub</a>
+        <a href="#showcase" data-i18n="nav_showcase">Giao diện</a>
+        <a href="#license" data-i18n="nav_license">Bản quyền</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const THEMES = [
+      { id: "emerald",  vi: "Ngọc Lục Bảo",  en: "Emerald",       hex: "#00C796", soft: "#6AE4C4", rgb: "0, 199, 150" },
+      { id: "gold",     vi: "Vàng Studio",   en: "Studio Gold",   hex: "#F5C842", soft: "#FDE28A", rgb: "245, 200, 66" },
+      { id: "mint",     vi: "Xanh Mint",     en: "Fresh Mint",    hex: "#7EE0B8", soft: "#B4F2D7", rgb: "126, 224, 184" },
+      { id: "mono",     vi: "Đơn Sắc",       en: "Monochrome",    hex: "#E5E7EB", soft: "#FFFFFF", rgb: "229, 231, 235" },
+      { id: "sky",      vi: "Xanh Biển",     en: "Ocean Sky",     hex: "#38BDF8", soft: "#93DCFD", rgb: "56, 189, 248" },
+      { id: "royal",    vi: "Xanh Hoàng Gia",en: "Royal Blue",    hex: "#60A5FA", soft: "#A5CCFD", rgb: "96, 165, 250" },
+      { id: "iris",     vi: "Tím Iris",      en: "Iris Violet",   hex: "#A78BFA", soft: "#CFC0FC", rgb: "167, 139, 250" },
+      { id: "cherry",   vi: "Hồng Cherry",   en: "Cherry Rose",   hex: "#F472B6", soft: "#F9B0D6", rgb: "244, 114, 182" },
+      { id: "coral",    vi: "Đỏ San Hô",     en: "Coral Red",     hex: "#FB7185", soft: "#FDA4B1", rgb: "251, 113, 133" },
+      { id: "sunset",   vi: "Cam Hoàng Hôn", en: "Sunset Amber",  hex: "#FB923C", soft: "#FDC391", rgb: "251, 146, 60" },
+      { id: "lime",     vi: "Xanh Chanh",    en: "Lime Volt",     hex: "#A3E635", soft: "#CEF38B", rgb: "163, 230, 53" },
+      { id: "sand",     vi: "Vàng Cát",      en: "Warm Sand",     hex: "#E6C199", soft: "#F3DFC7", rgb: "230, 193, 153" }
+    ];
+
+    const SHOWCASE = {
+      studio: {
+        img: "assets/evomax-studio.png",
+        vi: {
+          title: "Không gian làm việc Studio 60fps & Bảng theo dõi Tiến trình",
+          desc: "Phóng to/thu nhỏ theo con trỏ chuột mượt 60fps, nhấp đúp 1:1 ↔ Vừa khung, xem đồng hồ đếm ngược thời gian thực và thanh tiến độ riêng cho từng ảnh ngay cạnh nút Xuất ảnh."
+        },
+        en: {
+          title: "60fps Studio Workspace & Live Export Progress Popover",
+          desc: "Fluid cursor-anchored zoom, instant double-click 1:1 ↔ Fit toggle, live countdown dial, and per-photo progress tracking directly next to the Export button."
+        }
+      },
+      export: {
+        img: "assets/evomax-export.png",
+        vi: {
+          title: "Bảng Cài đặt xuất chuyên sâu — Lên đến 8K & Kết nối hậu kỳ",
+          desc: "Bố cục 3 cột gọn gàng không cần cuộn: bộ Preset bên trái, xem trước ở giữa, tùy chỉnh JPG/TIFF/PNG lên đến 8.000 px, giữ nguyên ICC gốc và chuyển thẳng sang Photoshop, Lightroom, Capture One hoặc Finder."
+        },
+        en: {
+          title: "Compact Export Settings — Up to 8K & Direct Post-Production Handoff",
+          desc: "Clean non-scrolling 3-column layout: export presets, live preview, JPG/TIFF/PNG up to 8,000 px with original ICC profile preservation, and direct launch into Photoshop, Lightroom, Capture One, or Finder."
+        }
+      },
+      themes: {
+        img: "assets/evomax-themes.png",
+        vi: {
+          title: "Bộ 12 Bảng Màu Giao Diện Studio — Chọn ngay lần mở đầu tiên",
+          desc: "Cá nhân hóa không gian làm việc với 12 bảng màu được hiệu chỉnh cho màn hình Studio độ tương phản cao, đồng bộ tức thì 100% nút bấm, viền chọn và thanh điều khiển."
+        },
+        en: {
+          title: "12 Synchronized Studio Themes — Mandatory First-Launch Personalization",
+          desc: "Choose from 12 carefully calibrated dark studio palettes on first launch or anytime in Settings, synchronizing every button, frame, tab, and dialog across the app."
+        }
+      },
+      splash: {
+        img: "assets/evomax-splash.png",
+        vi: {
+          title: "Màn hình khởi động tối giản, chuẩn thương hiệu Studio",
+          desc: "Khởi chạy nhanh gọn trên Apple Silicon, tự động xác thực sẵn sàng hệ thống và kiểm tra phiên bản mới nhất trước khi vào màn hình chính."
+        },
+        en: {
+          title: "Minimalist Studio Launch Experience",
+          desc: "Fast native startup on Apple Silicon with automatic readiness verification and seamless in-app update checking."
+        }
+      }
+    };
+
+    const I18N = {
+      vi: {
+        nav_showcase: "Giao diện",
+        nav_features: "Tính năng",
+        nav_platforms: "Hệ điều hành",
+        nav_license: "Bản quyền & Mua app",
+        nav_buy: "Mua bản quyền",
+        hero_title: "Trạm Xuất Ảnh Chuyên Nghiệp Cho Studio Dùng Evoto",
+        hero_sub: "Tự động đọc dự án từ Evoto theo thời gian thực, duyệt ảnh mượt 60fps, xuất độ phân giải cao lên đến 8.000 px giữ trọn hệ màu ICC gốc và chuyển thẳng sang Photoshop, Lightroom, Capture One.",
+        hero_cta_buy: "💳 Mua bản quyền thương mại",
+        hero_cta_preview: "🖼️ Xem giao diện thực tế",
+        theme_try: "Trải nghiệm thử 12 bảng màu giao diện EvoMax:",
+        privacy_note: "* Ảnh giao diện thật của EvoMax v1.0.8. Chân dung bên trong khung làm việc là ảnh minh họa mẫu chuyên biệt — không sử dụng bất kỳ hình ảnh khách hàng thực tế nào.",
+        sc_kicker: "Giao diện thực tế",
+        sc_title: "Thiết kế chuẩn Studio — Mượt, Gọn & Tập Trung Tối Đa",
+        sc_desc: "Mọi khung làm việc được tối ưu cho màn hình độ phân giải cao trên macOS, bấm vào bất kỳ ảnh nào để phóng to xem chi tiết.",
+        tab_studio: "Studio 60fps & Tiến trình",
+        tab_export: "Cài đặt xuất 8K & Hậu kỳ",
+        tab_themes: "12 Bảng màu Studio",
+        tab_splash: "Khởi động & Thương hiệu",
+        ft_kicker: "Tính năng cốt lõi",
+        ft_title: "Tối Ưu Toàn Diện Quy Trình Xuất Ảnh Studio",
+        ft_desc: "Được phát triển riêng cho nhu cầu sản xuất cường độ cao của Studio ảnh cưới, Beauty, Thời trang và Retoucher chuyên nghiệp.",
+        f1_t: "Nhận Diện Dự Án Evoto Tức Thì",
+        f1_d: "Dự án mới tạo hoặc đang mở trên Evoto tự động hiện ngay ngoài cùng bên trái kèm ảnh bìa tức thì, hoạt động hoàn toàn ở chế độ chỉ đọc an toàn.",
+        f2_t: "Khung Duyệt Ảnh Studio 60fps",
+        f2_d: "Phóng to/thu nhỏ theo con trỏ chuột (⌘/⌥/Ctrl + cuộn hoặc Trackpad pinch), kéo tay mượt ở 1:1, trọn bộ phím tắt macOS và bảng tra cứu nhanh.",
+        f3_t: "Xuất Đa Định Dạng Lên Đến 8K",
+        f3_d: "Hỗ trợ JPEG lên đến 8.000 px, TIFF in ấn A4/A3 (300 ppi) và PNG không nén; giữ nguyên hệ màu ICC gốc hoặc chuyển sang sRGB / Display P3 / Adobe RGB.",
+        f4_t: "Chuyển Thẳng Phần Mềm Hậu Kỳ",
+        f4_d: "Mở ngay bộ ảnh vừa xuất bằng Adobe Photoshop, Adobe Lightroom, Capture One hoặc Finder chỉ với một cú bấm ngay trong bảng Cài đặt xuất.",
+        f5_t: "Quản Lý Tiến Trình Trực Quan",
+        f5_d: "Bảng Tiến trình riêng biệt cho nhóm Đang xuất và Đã xuất, có đồng hồ đếm ngược trực tiếp, thanh tiến độ từng ảnh và mở nhanh thư mục thành phẩm.",
+        f6_t: "12 Bảng Màu & Tự Động Cập Nhật",
+        f6_d: "Cá nhân hóa 12 tông màu đồng bộ toàn bộ ứng dụng từ lần mở đầu tiên, kết hợp cơ chế tự động kiểm tra, xác thực chữ ký và nâng cấp trực tiếp.",
+        pl_kicker: "Nền tảng & Cấu hình",
+        pl_title: "Tối Ưu Nguyên Bản Cho Phần Cứng Studio",
+        mac_pill: "✓ ĐANG PHÁT HÀNH CHÍNH THỨC",
+        mac_sub: "Kiến trúc arm64 nguyên bản cho dòng chip Apple M-Series, đóng gói khép kín thành một bộ cài đặt duy nhất.",
+        mac_s1: "macOS 14.0 (Sonoma) trở lên",
+        mac_s2: "Chip Apple Silicon M1 / M2 / M3 / M4 Series",
+        mac_s3: "Khuyến nghị từ 16 GB RAM trở lên cho xử lý hàng loạt 8K",
+        mac_s4: "Không cần cài thêm Python, Homebrew hay môi trường phụ",
+        mac_s5: "Tự động cập nhật phiên bản mới ngay bên trong ứng dụng",
+        win_pill: "🚧 SẮP RA MẮT",
+        win_sub: "Đang trong giai đoạn phát triển & kiểm thử — sẽ ra mắt ngay sau khi phiên bản macOS hoàn thiện toàn diện.",
+        win_s1: "Windows 11 (64-bit) với tối ưu tăng tốc GPU",
+        win_s2: "Đồng bộ đầy đủ 12 bảng màu & giao diện Studio 60fps",
+        win_s3: "Giữ nguyên trải nghiệm xuất ảnh đa định dạng & ICC",
+        lic_kicker: "Bản quyền thương mại",
+        lic_title: "Mua Phần Mềm EvoMax Bản Quyền",
+        lic_sub: "Sản phẩm thương mại phát triển dành riêng cho Studio & Retoucher chuyên nghiệp.",
+        paid_banner: "<strong>Lưu ý quan trọng — Phần mềm có trả phí:</strong> EvoMax <strong>không phải phần mềm miễn phí</strong>. Để sử dụng ứng dụng, quý khách cần thanh toán mua bản quyền hợp lệ để được cấp <strong>mật khẩu giải nén bộ cài đặt (.zip → .pkg)</strong>, kích hoạt sử dụng và nhận đầy đủ các bản cập nhật tự động sau này.",
+        buy_title: "💳 Quyền lợi khi mua bản quyền",
+        buy_desc: "Trang bị một lần cho quy trình xuất ảnh Studio chuyên nghiệp, tiết kiệm hàng giờ hậu kỳ mỗi ngày.",
+        buy_b1: "Cấp mật khẩu mở khóa bộ cài đặt chính thức (.zip → EvoMax Installer .pkg)",
+        buy_b2: "Mở khóa trọn bộ tính năng xuất 8K, hệ màu ICC & 12 bảng màu giao diện",
+        buy_b3: "Tự động cập nhật phiên bản mới bảo mật ngay trong ứng dụng",
+        buy_b4: "Hỗ trợ cài đặt & kỹ thuật trực tiếp 1-1 cho Studio",
+        btn_contact: "📩 Liên hệ mua bản quyền",
+        dl_title: "📦 Dành cho khách hàng đã mua",
+        dl_desc: "Tải gói cài đặt macOS chính thức dạng nén bảo mật (.zip). Giải nén bằng mật khẩu đã nhận khi mua bản quyền để chạy tệp cài đặt <code>.pkg</code>.",
+        lbl_ver: "Phiên bản mới nhất:",
+        lbl_pkg: "Định dạng gói:",
+        lbl_inside: "Bên trong:",
+        lbl_inside_val: "Trình cài đặt macOS (.pkg)",
+        lbl_notes: "Ghi chú:",
+        btn_dl: "🔐 Tải gói cài đặt (.zip bảo mật)",
+        lock_note: "* Tệp .zip được khóa bằng mật khẩu. Khách hàng đã cài đặt sẵn sẽ được tự động nâng cấp ngay trong ứng dụng mà không cần tải lại thủ công."
+      },
+      en: {
+        nav_showcase: "Interface",
+        nav_features: "Features",
+        nav_platforms: "Platforms",
+        nav_license: "Commercial License",
+        nav_buy: "Buy License",
+        hero_title: "Commercial Studio Export Workstation for Evoto on macOS",
+        hero_sub: "Automatically sync active Evoto projects in real time, review at fluid 60fps, export up to 8,000 px with original ICC profiles intact, and hand off directly to Photoshop, Lightroom, or Capture One.",
+        hero_cta_buy: "💳 Purchase Commercial License",
+        hero_cta_preview: "🖼️ Explore Interface",
+        theme_try: "Try EvoMax's 12 Studio Color Themes live:",
+        privacy_note: "* Authentic EvoMax v1.0.8 interface visuals. The portrait inside the frames is a synthetic editorial sample created solely for product showcase — no real client photos are displayed.",
+        sc_kicker: "Real Interface",
+        sc_title: "Built for Studio Precision — Fast, Focused & Clutter-Free",
+        sc_desc: "Every panel is tailored for high-DPI macOS displays. Click any preview image to inspect in fullscreen.",
+        tab_studio: "60fps Studio & Progress",
+        tab_export: "8K Export & Handoff",
+        tab_themes: "12 Studio Themes",
+        tab_splash: "Splash & Branding",
+        ft_kicker: "Core Capabilities",
+        ft_title: "Streamline Your Entire Studio Delivery Pipeline",
+        ft_desc: "Purpose-built for high-volume Wedding, Beauty, Fashion studios and professional retouching teams.",
+        f1_t: "Instant Evoto Project Detection",
+        f1_d: "Newly created and active Evoto projects surface immediately in the primary dashboard slot with instant cover previews in strictly read-only mode.",
+        f2_t: "Native 60fps Studio Canvas",
+        f2_d: "Cursor-anchored zoom (⌘/⌥/Ctrl + scroll or trackpad pinch), double-click 1:1 ↔ Fit, smooth hand panning, full macOS shortcuts, and built-in guide.",
+        f3_t: "Multi-Format Export Up to 8K",
+        f3_d: "Export JPEG up to 8,000 px, print-ready TIFF (A4/A3 at 300 ppi), and lossless PNG while preserving original ICC profiles or converting to sRGB / Display P3 / Adobe RGB.",
+        f4_t: "Direct Post-Production Handoff",
+        f4_d: "Send exported images straight to Adobe Photoshop, Adobe Lightroom, Capture One, or Finder right from the Export Settings dialog.",
+        f5_t: "Visual Live Queue & Progress",
+        f5_d: "Dedicated Progress popover with Active and Completed queues, rotating countdown dial, per-image progress bars, and one-click Finder reveal.",
+        f6_t: "12 Themes & Automated Updates",
+        f6_d: "Personalize all UI controls with 12 synchronized themes from first launch, paired with signed integrity checks and automated in-app upgrades.",
+        pl_kicker: "Platforms & Specs",
+        pl_title: "Engineered Natively for Studio Hardware",
+        mac_pill: "✓ AVAILABLE NOW",
+        mac_sub: "Native Apple Silicon arm64 architecture delivered in one clean self-contained macOS installer.",
+        mac_s1: "macOS 14.0 (Sonoma) or later",
+        mac_s2: "Apple Silicon M1 / M2 / M3 / M4 Series",
+        mac_s3: "16 GB RAM or higher recommended for 8K batch exports",
+        mac_s4: "Zero external Python, Homebrew, or CLI dependencies",
+        mac_s5: "Seamless automated in-app updates after installation",
+        win_pill: "🚧 COMING SOON",
+        win_sub: "Currently in development — scheduled after the macOS platform milestone is finalized.",
+        win_s1: "Windows 11 (64-bit) with GPU acceleration",
+        win_s2: "Full parity with 12 themes & 60fps studio workspace",
+        win_s3: "Multi-format high-resolution export & ICC color preservation",
+        lic_kicker: "Commercial Software",
+        lic_title: "Purchase an EvoMax License",
+        lic_sub: "Paid commercial software engineered exclusively for professional studios and retouchers.",
+        paid_banner: "<strong>Important Notice — Paid Commercial Software:</strong> EvoMax is <strong>NOT freeware</strong>. A valid commercial license purchase is required to receive the <strong>official archive password (.zip → .pkg installer)</strong>, activate usage, and receive automated future updates.",
+        buy_title: "💳 What's Included With Your License",
+        buy_desc: "Equip your studio with a dedicated high-speed export workstation built for daily commercial output.",
+        buy_b1: "Access password to unlock the official installer (.zip → EvoMax Installer .pkg)",
+        buy_b2: "Full unlimited 8K multi-format export, ICC preservation & all 12 studio themes",
+        buy_b3: "Automated encrypted in-app updates as new versions ship",
+        buy_b4: "Direct 1-on-1 studio onboarding and technical support",
+        btn_contact: "📩 Contact to Purchase License",
+        dl_title: "📦 For Licensed Customers",
+        dl_desc: "Download the password-protected macOS release archive (.zip). Extract using the password issued upon purchase to run the signed <code>.pkg</code> installer.",
+        lbl_ver: "Latest version:",
+        lbl_pkg: "Package format:",
+        lbl_inside: "Contents:",
+        lbl_inside_val: "macOS Installer (.pkg)",
+        lbl_notes: "Release notes:",
+        btn_dl: "🔐 Download Protected Installer (.zip)",
+        lock_note: "* The .zip archive is password-protected. Existing installed copies upgrade automatically inside the app with zero manual downloads."
+      }
+    };
+
+    let currentLang = localStorage.getItem("evomax_lang") || "vi";
+    let currentTheme = localStorage.getItem("evomax_theme") || "emerald";
+    let currentTab = "studio";
+
+    const swatchesEl = document.getElementById("theme-swatches");
+    const themeNameEl = document.getElementById("active-theme-name");
+
+    function renderSwatches() {
+      swatchesEl.innerHTML = "";
+      THEMES.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch" + (t.id === currentTheme ? " active" : "");
+        btn.style.background = t.hex;
+        btn.title = currentLang === "vi" ? t.vi : t.en;
+        btn.addEventListener("click", () => applyTheme(t.id));
+        swatchesEl.appendChild(btn);
+      });
+    }
+
+    function applyTheme(id) {
+      const t = THEMES.find(x => x.id === id) || THEMES[0];
+      currentTheme = t.id;
+      localStorage.setItem("evomax_theme", t.id);
+      document.documentElement.style.setProperty("--accent", t.hex);
+      document.documentElement.style.setProperty("--accent-soft", t.soft);
+      document.documentElement.style.setProperty("--accent-rgb", t.rgb);
+      themeNameEl.textContent = currentLang === "vi" ? t.vi : t.en;
+      renderSwatches();
+    }
+
+    function applyTab(tabKey) {
+      currentTab = tabKey;
+      const item = SHOWCASE[tabKey] || SHOWCASE.studio;
+      document.getElementById("showcase-img").src = item.img;
+      document.getElementById("showcase-heading").textContent = item[currentLang].title;
+      document.getElementById("showcase-text").textContent = item[currentLang].desc;
+      document.querySelectorAll("#showcase-tabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabKey);
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang === "en" ? "en" : "vi";
+      localStorage.setItem("evomax_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      applyTheme(currentTheme);
+      applyTab(currentTab);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.addEventListener("click", () => applyLang(b.dataset.lang));
+    });
+
+    document.querySelectorAll("#showcase-tabs .tab-btn").forEach(b => {
+      b.addEventListener("click", () => applyTab(b.dataset.tab));
+    });
+
+    // Lightbox zoom
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll("[data-zoomable]").forEach(img => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
+
+    // Fetch live manifest from GitHub Pages (evomax-latest.json)
+    fetch("./evomax-latest.json?t=" + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.version) return;
+        const ver = "v" + String(data.version).replace(/^v/i, "");
+        document.getElementById("rel-version").textContent = ver;
+        document.getElementById("live-pill-text").textContent = `EvoMax ${ver} • macOS Apple Silicon • Online 24/7`;
+        const mac = (data.platforms && data.platforms.mac) || data;
+        if (mac.bytes) {
+          const mb = (mac.bytes / 1000000).toFixed(1);
+          document.getElementById("rel-size").textContent = `${mb} MB`;
+        }
+        if (data.notes) {
+          document.getElementById("rel-notes").textContent = data.notes;
+        }
+        if (mac.download_url) {
+          document.getElementById("rel-download-btn").href = mac.download_url;
+          const fname = mac.download_url.split("/").pop();
+          if (fname) document.getElementById("rel-pkg-name").textContent = fname;
+        }
+      })
+      .catch(() => {});
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>
