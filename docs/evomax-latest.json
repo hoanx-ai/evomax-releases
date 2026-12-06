@@ -7,18 +7,18 @@
     "mac": {
       "arch": "arm64",
       "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-macOS.zip",
-      "sha256": "9ccca256659377ae358a88685150974ab71c8790667a8c17aa7bd61e3d750a41",
-      "bytes": 54040098
+      "sha256": "bc910fbd73069e93c2f7623e6abf4b143b26ce5bf01bf6867aa026572a15c53b",
+      "bytes": 54087021
     },
     "win": {
       "arch": "x64",
       "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-Windows.zip",
-      "sha256": "a11de441c22db6c5eaaecd3dcce6c3c9a163d9b3f1916d575b3b0d71e0be92fa",
-      "bytes": 83551382
+      "sha256": "6dfad90da0d246efcb492228522a8b27d06888e06ccefa74c0fb88894eebb4c8",
+      "bytes": 83570531
     }
   },
   "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-macOS.zip",
-  "sha256": "9ccca256659377ae358a88685150974ab71c8790667a8c17aa7bd61e3d750a41",
-  "bytes": 54040098,
-  "released_at": "2026-12-06T10:32:18"
+  "sha256": "bc910fbd73069e93c2f7623e6abf4b143b26ce5bf01bf6867aa026572a15c53b",
+  "bytes": 54087021,
+  "released_at": "2026-12-06T10:48:40"
 }
