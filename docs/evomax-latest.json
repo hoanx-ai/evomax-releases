@@ -1,24 +1,24 @@
 {
   "app": "EvoMax",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "force": true,
-  "notes": "EvoMax v1.1.4 — Thiết kế lại hoàn toàn giao diện Windows Studio 1:1 chuẩn macOS Pro (logo đổi màu theo 12 bảng màu, dải Filmstrip ảnh chân dung không ám màu + dấu tích góc phải + thanh caption tối, thanh ngữ cảnh + nút Zoom/Lưới sắc nét, hộp thoại tối đồng bộ) và hỗ trợ xuất ảnh trực tiếp ở mọi mức bộ đệm Evoto (4000px / 3000px / 2000px / 1000px, cả c_p_f_e lẫn c_p_o_p).",
+  "notes": "EvoMax v1.1.5 — Nâng cấp thuật toán tách dấu watermark sạch 100% ngay cả trên viền tương phản cao và nền tối 3000px; bổ sung tăng cường độ nét chi tiết Luminance-only chuẩn studio khi nâng 3000px/4000px lên 8000px; tự động ưu tiên độ phân giải bộ đệm cao nhất của Evoto (4000px/full > 3000px) và hoàn thiện thanh Tiến trình nổi 1:1 chuẩn macOS (đồng hồ đếm ngược xoay, thanh tiến trình từng ảnh, sửa lỗi danh sách Đã xuất).",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.4/EvoMax-v1.1.4-macOS.zip",
-      "sha256": "6a8b3c8d149a25844026707ad1666a1bbae465a8ac6ea2b6d63d582b911517d9",
-      "bytes": 54140501
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.5/EvoMax-v1.1.5-macOS.zip",
+      "sha256": "c0020b8de91bc0a173cfac7ae8a32cec2a98fe1ce9923fee3f549cd9f6b036ef",
+      "bytes": 54164393
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.4/EvoMax-v1.1.4-Windows.zip",
-      "sha256": "a1beafb332255f563df004092d6f47c5f3bb9cec831d692ab2116805d5abe3b3",
-      "bytes": 83795484
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.5/EvoMax-v1.1.5-Windows.zip",
+      "sha256": "221cfa68178b8bef1ab45f45d30bbc9946837645b590a6003c6af7c100ab798e",
+      "bytes": 83909887
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.4/EvoMax-v1.1.4-macOS.zip",
-  "sha256": "6a8b3c8d149a25844026707ad1666a1bbae465a8ac6ea2b6d63d582b911517d9",
-  "bytes": 54140501,
-  "released_at": "2026-12-06T14:48:42"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.5/EvoMax-v1.1.5-macOS.zip",
+  "sha256": "c0020b8de91bc0a173cfac7ae8a32cec2a98fe1ce9923fee3f549cd9f6b036ef",
+  "bytes": 54164393,
+  "released_at": "2026-12-06T15:58:36"
 }
