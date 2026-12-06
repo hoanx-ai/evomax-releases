@@ -1,19 +1,24 @@
 {
   "app": "EvoMax",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "force": true,
-  "notes": "EvoMax v1.1.0 — Bản phát hành thương mại chính thức (Windows & macOS): đăng nhập 1 lần bằng Email + Mã kích hoạt (2 máy đồng thời), bắt buộc Online, thông tin tài khoản & Đăng xuất trong Cài đặt, bảo vệ mã nguồn 4 tầng (mã máy nhị phân arm64, khóa phiên trực tuyến AES-256 trên RAM, chống can thiệp & tự động cập nhật).",
+  "notes": "EvoMax v1.1.1 — Phiên bản thương mại đồng bộ cho Windows & macOS: hỗ trợ song ngữ Việt/Anh (VI | EN), nút Hỗ trợ trực tiếp Telegram @HoaNX, tự động xin quyền thư mục lần đầu, hướng dẫn song ngữ kèm gói cài đặt, tối ưu chuẩn màu ICC xuất ảnh lên đến 8K và 2 máy dùng đồng thời.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.0/EvoMax-v1.1.0-macOS.zip",
-      "sha256": "58804726ae33ad4d038e262de2129ba6180cdd4569c2decafa0bf8f639e95b04",
-      "bytes": 53960816
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-macOS.zip",
+      "sha256": "9ccca256659377ae358a88685150974ab71c8790667a8c17aa7bd61e3d750a41",
+      "bytes": 54040098
     },
-    "win": null
+    "win": {
+      "arch": "x64",
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-Windows.zip",
+      "sha256": "a11de441c22db6c5eaaecd3dcce6c3c9a163d9b3f1916d575b3b0d71e0be92fa",
+      "bytes": 83551382
+    }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.0/EvoMax-v1.1.0-macOS.zip",
-  "sha256": "58804726ae33ad4d038e262de2129ba6180cdd4569c2decafa0bf8f639e95b04",
-  "bytes": 53960816,
-  "released_at": "2026-12-06T08:36:19"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.1/EvoMax-v1.1.1-macOS.zip",
+  "sha256": "9ccca256659377ae358a88685150974ab71c8790667a8c17aa7bd61e3d750a41",
+  "bytes": 54040098,
+  "released_at": "2026-12-06T10:32:18"
 }
