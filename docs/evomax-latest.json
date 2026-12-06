@@ -1,19 +1,19 @@
 {
   "app": "EvoMax",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "force": true,
-  "notes": "EvoMax v1.0.8 — Bản phát hành thương mại chính thức cho macOS Apple Silicon: giao diện Studio 60fps, 12 bảng màu tùy biến, xuất ảnh độ phân giải cao đa định dạng, kết nối trực tiếp Photoshop / Lightroom / Capture One và cập nhật tự động an toàn từ gói cài đặt mã hóa.",
+  "notes": "EvoMax v1.1.0 — Bản phát hành thương mại chính thức (Windows & macOS): đăng nhập 1 lần bằng Email + Mã kích hoạt (2 máy đồng thời), bắt buộc Online, thông tin tài khoản & Đăng xuất trong Cài đặt, bảo vệ mã nguồn 4 tầng (mã máy nhị phân arm64, khóa phiên trực tuyến AES-256 trên RAM, chống can thiệp & tự động cập nhật).",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.0.8/EvoMax-v1.0.8-macOS.zip",
-      "sha256": "bee66a14a3be42cd24c8953b146d81563ab72963916b70d3d6fa8b5045792d4d",
-      "bytes": 52550471
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.0/EvoMax-v1.1.0-macOS.zip",
+      "sha256": "58804726ae33ad4d038e262de2129ba6180cdd4569c2decafa0bf8f639e95b04",
+      "bytes": 53960816
     },
     "win": null
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.0.8/EvoMax-v1.0.8-macOS.zip",
-  "sha256": "bee66a14a3be42cd24c8953b146d81563ab72963916b70d3d6fa8b5045792d4d",
-  "bytes": 52550471,
-  "released_at": "2026-12-05T23:49:15"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.0/EvoMax-v1.1.0-macOS.zip",
+  "sha256": "58804726ae33ad4d038e262de2129ba6180cdd4569c2decafa0bf8f639e95b04",
+  "bytes": 53960816,
+  "released_at": "2026-12-06T08:36:19"
 }
