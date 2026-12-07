@@ -1,24 +1,24 @@
 {
   "app": "EvoMax",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "force": true,
-  "notes": "EvoMax v1.1.6 — Nâng cấp bộ xử lý tái tạo hình ảnh 2 lớp tốc độ cao (tối ưu gói cài đặt ban đầu gọn nhẹ hơn 3,5 lần); bổ sung 2 phương án khôi phục độ nét chuẩn studio trong module xuất file (Khôi phục nét quang học 1:1 từ ảnh gốc JPG/RAW & Tăng nét Studio nhanh Luminance-Only); sửa lỗi và hoàn thiện nút Chọn thư mục xuất tùy chỉnh trên Windows.",
+  "notes": "EvoMax v1.1.7 — Nâng cấp triệt để bộ định vị & tái tạo hình ảnh 2 lớp thế hệ mới: hỗ trợ trọn vẹn ảnh ngang/vuông/cắt khung (2000px–4000px), tự động xử lý vùng nửa dưới bị kéo dài dáng (+3% đến +28% và lệch vị trí sâu >150px), làm sạch tuyệt đối 4 mép viền ảnh & vùng sát khuôn mặt mà không ảnh hưởng chi tiết da/ren váy; giữ trọn 2 chế độ độ nét (Khôi phục quang học 1:1 từ ảnh gốc & Tăng nét Studio nhanh) và nút chọn thư mục xuất tùy chỉnh trên Windows.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.6/EvoMax-v1.1.6-macOS.zip",
-      "sha256": "fecdb25506f5c7289c5bc4b855994ca10a58bc6f355af5298c7f474af2470385",
-      "bytes": 54343873
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.7/EvoMax-v1.1.7-macOS.zip",
+      "sha256": "a24d3de2daaa732f68054288674cf5c3ac741feb2dafb5ee6ef4ef4b5673bec1",
+      "bytes": 54360227
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.6/EvoMax-v1.1.6-Windows.zip",
-      "sha256": "eaddfc9512caa330bd0c6cc9ad920ee963fd3ff03dc6cbb4274fbd9cf8002580",
-      "bytes": 84005651
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.7/EvoMax-v1.1.7-Windows.zip",
+      "sha256": "fa7f14d43ace7a1b9f41c5b112d36cedbb8e30a3933feac0e583d0a755ebd472",
+      "bytes": 84020304
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.6/EvoMax-v1.1.6-macOS.zip",
-  "sha256": "fecdb25506f5c7289c5bc4b855994ca10a58bc6f355af5298c7f474af2470385",
-  "bytes": 54343873,
-  "released_at": "2026-12-06T18:15:14"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.1.7/EvoMax-v1.1.7-macOS.zip",
+  "sha256": "a24d3de2daaa732f68054288674cf5c3ac741feb2dafb5ee6ef4ef4b5673bec1",
+  "bytes": 54360227,
+  "released_at": "2026-12-07T08:59:34"
 }
