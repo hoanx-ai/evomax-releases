@@ -1,24 +1,24 @@
 {
   "app": "EvoMax",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "force": true,
-  "notes": "• Theo dõi đa pha thời gian thực (Realtime Multi-Phase): tự động đọc lại thêm 1 lượt ngay khi bấm xuất ảnh, tự ghép 100% pixel nguyên bản khi bắt đủ 2–3 pha cùng hậu kỳ.\n• Nâng cấp khôi phục độ nét quang học 1:1 (chuẩn nội suy bicubic không làm mờ): ảnh xuất ra căng đét lông mi, sợi tóc, trang sức và thớ vải như ảnh gốc trong khi vẫn giữ nguyên da mịn & màu chỉnh sửa.\n• Hoàn thiện xử lý 2 lớp trên cả cache 2000px lẫn tab làm sạch độc lập: xoá triệt để các vết sót sát đường tóc, cổ áo, nền bokeh bị dịch chuyển do bóp dáng.\n• Bổ sung bảng thông báo phiên bản & nội dung nâng cấp khi cập nhật, và tự động khởi động mở lại EvoMax sau khi cài cập nhật trên Windows.",
+  "notes": "• Tự động xuất đúng kích thước ảnh gốc 1:1 từ máy ảnh (VD: 4562×6843, 4000×6000) làm mặc định: loại bỏ hoàn toàn hiện tượng mềm ảnh do phóng đại quá độ phân giải cảm biến và cho độ căng nét đồng nhất 100% với bản xuất gốc.\n• Tinh chỉnh chuẩn quang học 1:1 mới (không gắt viền, không gai hạt): khôi phục trọn vẹn lỗ chân lông tự nhiên, lông mi, sợi tóc và ren váy cưới mịn mượt mà giữ nguyên 100% da mịn & màu chỉnh sửa.\n• Nâng cấp độ chính xác xử lý vùng biên, da mặt và trang phục tối màu: loại bỏ hiện tượng ám bóng ngược ở vai áo vest, giữ nguyên vùng mặt tuyệt đối sạch và xử lý triệt để các vùng sát mép ảnh hoặc khi có kéo dài chân.\n• Hỗ trợ giải mã trực tiếp ảnh RAW nguyên bản (.ARW, .CR3, .NEF, .DNG) trên Windows 64-bit giúp giữ trọn chi tiết quang học gốc khi xuất ảnh.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.0/EvoMax-v1.2.0-macOS.zip",
-      "sha256": "7aafcdea9cc54c5cd5df46adc0435d21c5f03ecee1810c73db9cf9e3bffdfd66",
-      "bytes": 54548128
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.1/EvoMax-v1.2.1-macOS.zip",
+      "sha256": "a07f5db1c35d58aa8e568cc78dbe2bcac3a354384085a5fd849f20e52b7e3680",
+      "bytes": 54581611
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.0/EvoMax-v1.2.0-Windows.zip",
-      "sha256": "42a3189f8cce7d6de0a877e9ec21a0eb49976475eabc9dc1566d0a125b1fd50c",
-      "bytes": 84116856
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.1/EvoMax-v1.2.1-Windows.zip",
+      "sha256": "4f8ab36ff9500e216405282d296ab322fede8eb6433b233d814cb5799347c9c6",
+      "bytes": 84845928
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.0/EvoMax-v1.2.0-macOS.zip",
-  "sha256": "7aafcdea9cc54c5cd5df46adc0435d21c5f03ecee1810c73db9cf9e3bffdfd66",
-  "bytes": 54548128,
-  "released_at": "2026-12-07T11:28:29"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.1/EvoMax-v1.2.1-macOS.zip",
+  "sha256": "a07f5db1c35d58aa8e568cc78dbe2bcac3a354384085a5fd849f20e52b7e3680",
+  "bytes": 54581611,
+  "released_at": "2026-12-07T16:04:14"
 }
