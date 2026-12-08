@@ -1,37 +1,37 @@
 {
   "app": "EvoMax",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "min_shell_version": "1.2.3",
   "force": true,
-  "notes": "• Nâng cấp toàn diện chất lượng xuất ảnh gia đình khổ ngang (3:2 / 4:3), phông xám studio & chân dung beauty có bóp dáng/làm phồng tóc (Liquefy / Hair Volume / Head Reshape): tinh chỉnh tỷ lệ chính xác từng pixel, xử lý trọn vẹn cả vùng quanh viền tóc/đường nét mảnh và giữ nguyên hạt mịn tự nhiên trên phông xám.\n• Thêm âm thanh chuông báo nhẹ nhàng, tinh tế ngay khi xuất xong toàn bộ hàng loạt ảnh (có tùy chọn bật/tắt & nút Nghe thử trong Cài đặt trên cả macOS & Windows).\n• Nâng cấp cơ chế Cập nhật nhanh thông minh (Delta Hot-Patch ~2 MB): từ bản v1.2.3 trở đi, các bản sửa lỗi & nâng cấp chỉ tải gói vá siêu nhẹ ~2 MB trong 1–2 giây, KHÔNG cần tải lại cả app và KHÔNG phải cấp lại quyền ứng dụng từ đầu.",
+  "notes": "• Mô hình tách lớp chính xác chuẩn 0.08 pixel (tái hiệu chuẩn từ 395 mẫu 4K thực tế từ vùng tối nhất 0.1 đến phông trắng 251): khóa chính xác 100% ảnh kéo chân dài (Tall Legs) & phông studio chuyển sắc.\n• Tái tạo hạt ảnh tự nhiên (Sensor Grain & Micro-Texture Reconstruction) đồng bộ cả Lớp 1 và Lớp 2 AI Big-LaMa theo ma trận màu 3×3 RGB + kích thước hạt thật từ vùng lân cận — không để lại vệt mịn/nhựa ngay cả khi phóng đại 10×.\n• Thêm công cụ Tự hiệu chuẩn mẫu từ cache Evoto & Thu thập gói cache chẩn đoán (.zip, không kèm khóa bản quyền) ngay trong Cài đặt.\n• Windows v1.2.3 cập nhật siêu nhẹ Delta Hot-Patch (~2.5 MB) trong 2 giây; macOS cập nhật giao diện Cài đặt mới và hỗ trợ Delta Hot-Patch cho các bản kế tiếp.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.3/EvoMax-v1.2.3-macOS.zip",
-      "sha256": "e71599274ceff1963de096763a92b6e126078392c2c09b6383e2275e18a5ba73",
-      "bytes": 54706681,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.4/EvoMax-v1.2.4-macOS.zip",
+      "sha256": "257251c97a5e1976476b6cdfd421359be0c1b0d487178e96eb371f6a2815425a",
+      "bytes": 54976291,
       "patch": {
-        "min_shell_version": "1.2.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.3/EvoMax-v1.2.3-macOS-patch.zip",
-        "sha256": "60b50a23af2264bda90c3dce5ccfa72b534a099643443593eb5ae6c68cbf0cc0",
-        "bytes": 1953084
+        "min_shell_version": "1.2.4",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.4/EvoMax-v1.2.4-macOS-patch.zip",
+        "sha256": "c26e037dd1fae17504e9bcf11aa164c84679878eec59582a75a61c329f213150",
+        "bytes": 2232708
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.3/EvoMax-v1.2.3-Windows.zip",
-      "sha256": "51f2c5b547379c115636ffe8c78ca701f71b61fb0dedc5b0650bf42fc0580a89",
-      "bytes": 84909057,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.4/EvoMax-v1.2.4-Windows.zip",
+      "sha256": "e9c28de1b74e7a8a8c7e6350da17ab3da841b8228f9db2a2bccf353dff655167",
+      "bytes": 85071479,
       "patch": {
         "min_shell_version": "1.2.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.3/EvoMax-v1.2.3-Windows-patch.zip",
-        "sha256": "c8a405458c2bf1715271a36523a57cfd8e62afbdbfff3163102789a1d65212cd",
-        "bytes": 2480042
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.4/EvoMax-v1.2.4-Windows-patch.zip",
+        "sha256": "c9ac2382e7e627dfedf3791225f49cbdd782303d51476fbe7f35e3170e097059",
+        "bytes": 2733704
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.3/EvoMax-v1.2.3-macOS.zip",
-  "sha256": "e71599274ceff1963de096763a92b6e126078392c2c09b6383e2275e18a5ba73",
-  "bytes": 54706681,
-  "released_at": "2026-12-08T07:45:24"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.4/EvoMax-v1.2.4-macOS.zip",
+  "sha256": "257251c97a5e1976476b6cdfd421359be0c1b0d487178e96eb371f6a2815425a",
+  "bytes": 54976291,
+  "released_at": "2026-12-08T09:39:02"
 }
