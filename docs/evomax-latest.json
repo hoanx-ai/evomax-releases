@@ -1,37 +1,37 @@
 {
   "app": "EvoMax",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "min_shell_version": "1.2.4",
   "force": true,
-  "notes": "• Sửa triệt để công cụ Thu thập cache chẩn đoán (.zip): đọc trực tiếp đúng nhánh FXIP thật (`branch` / `c_p_f_e` / `c_p_o_p` / `c_p_f_o`) để luôn đóng gói đủ tệp cache 4000px/2000px, `_info` và ảnh đã xuất kèm thông số chẩn đoán.\n• Nâng cấp nhật ký kiểm định hình học cho bộ tự hiệu chuẩn chạy ngầm.\n• Gói vá siêu nhẹ Delta Hot-Patch (~2.2 MB trên macOS v1.2.4+ và ~2.7 MB trên Windows v1.2.3+): tự cập nhật trong 2 giây, không cần cài lại app!",
+  "notes": "• Sửa triệt để lỗi bỏ sót/vết mờ watermark ở mép dưới & mép trái/phải khi bật kéo chân dài (Tall-Legs): thống nhất bộ rà kéo giãn dọc (`y_stretch`) có mặt nạ biên cho cả ô cắt cạnh & sát biên.\n• Nâng cấp hiệu chỉnh độ mờ theo từng kênh màu RGB (giữ chuẩn trên áo dài/trang phục màu đậm như xanh đen, đỏ, vàng) + lưới kiểm tra Lớp 2 theo từng ký tự chữ cái (dọn sạch chữ lẻ nằm trên khe sáng cạnh nan tối).\n• Nâng cấp kiểm định tự hiệu chuẩn ngầm (v3): dùng tương quan cosine hình học giúp kích hoạt bản tự hiệu chuẩn tối ưu theo máy thật mà vẫn chống trôi nét tuyệt đối.\n• Chống đầy ổ đĩa (`Errno 28`) & dọn bộ nhớ tạm tự động: giới hạn bộ đệm đa pha (300 MB), tự dọn cache cũ & PNG trung gian ngay lập tức, báo rõ tiếng Việt đích xác ổ đĩa/NAS hay ổ hệ thống bị đầy kèm dung lượng trống.\n• Gói vá siêu nhẹ Delta Hot-Patch (~2.2 MB trên macOS v1.2.4+ và ~2.7 MB trên Windows v1.2.3+): tự cập nhật trong 2 giây, giữ nguyên toàn bộ quyền ứng dụng!",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.6/EvoMax-v1.2.6-macOS.zip",
-      "sha256": "3711ce49e5f6c587bea448b35dc0bfdfb832c713d2a52be5a148d865b1b1a069",
-      "bytes": 55016402,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS.zip",
+      "sha256": "a330cf27433be6ed3adfb1947f6fe44c100c56dab0a7b5696c66410ac6378274",
+      "bytes": 55049655,
       "patch": {
         "min_shell_version": "1.2.4",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.6/EvoMax-v1.2.6-macOS-patch.zip",
-        "sha256": "d18d14cced249dadc5212f76f440a032ab550d9271ce3321095f9677e100bb39",
-        "bytes": 2272232
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS-patch.zip",
+        "sha256": "1be17c67a28fe5a76646b11bf82637fc7c422a858ad9cb1d6b6a4aef830621dc",
+        "bytes": 2306335
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.6/EvoMax-v1.2.6-Windows.zip",
-      "sha256": "2a7adb0e24666850cdbbb9b0768733e832dbd48c9cc0a1f3afd504c4b55622fd",
-      "bytes": 85092708,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-Windows.zip",
+      "sha256": "2f54ac74b2caac2e8369f7452ab66ae4b2a307e1c6f6857677904e422b497c53",
+      "bytes": 85098357,
       "patch": {
         "min_shell_version": "1.2.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.6/EvoMax-v1.2.6-Windows-patch.zip",
-        "sha256": "183e143d50b05967c2094311a6c860d5670f8fb71a3567e8a9904885e2b317d7",
-        "bytes": 2761429
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-Windows-patch.zip",
+        "sha256": "8536c2bb430cb2c5af6ebc1d9880549d137b9b2c9bf27b66666f4f03e465c31a",
+        "bytes": 2795084
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.6/EvoMax-v1.2.6-macOS.zip",
-  "sha256": "3711ce49e5f6c587bea448b35dc0bfdfb832c713d2a52be5a148d865b1b1a069",
-  "bytes": 55016402,
-  "released_at": "2026-12-08T11:41:31"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS.zip",
+  "sha256": "a330cf27433be6ed3adfb1947f6fe44c100c56dab0a7b5696c66410ac6378274",
+  "bytes": 55049655,
+  "released_at": "2026-12-08T14:39:22"
 }
