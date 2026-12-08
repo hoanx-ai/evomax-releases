@@ -1,37 +1,37 @@
 {
   "app": "EvoMax",
-  "version": "1.2.7",
-  "min_shell_version": "1.2.4",
+  "version": "1.3.0",
+  "min_shell_version": "1.3.0",
   "force": true,
-  "notes": "• Sửa triệt để lỗi bỏ sót/vết mờ watermark ở mép dưới & mép trái/phải khi bật kéo chân dài (Tall-Legs): thống nhất bộ rà kéo giãn dọc (`y_stretch`) có mặt nạ biên cho cả ô cắt cạnh & sát biên.\n• Nâng cấp hiệu chỉnh độ mờ theo từng kênh màu RGB (giữ chuẩn trên áo dài/trang phục màu đậm như xanh đen, đỏ, vàng) + lưới kiểm tra Lớp 2 theo từng ký tự chữ cái (dọn sạch chữ lẻ nằm trên khe sáng cạnh nan tối).\n• Nâng cấp kiểm định tự hiệu chuẩn ngầm (v3): dùng tương quan cosine hình học giúp kích hoạt bản tự hiệu chuẩn tối ưu theo máy thật mà vẫn chống trôi nét tuyệt đối.\n• Chống đầy ổ đĩa (`Errno 28`) & dọn bộ nhớ tạm tự động: giới hạn bộ đệm đa pha (300 MB), tự dọn cache cũ & PNG trung gian ngay lập tức, báo rõ tiếng Việt đích xác ổ đĩa/NAS hay ổ hệ thống bị đầy kèm dung lượng trống.\n• Gói vá siêu nhẹ Delta Hot-Patch (~2.2 MB trên macOS v1.2.4+ và ~2.7 MB trên Windows v1.2.3+): tự cập nhật trong 2 giây, giữ nguyên toàn bộ quyền ứng dụng!",
+  "notes": "• Đăng nhập không cần nhớ Key: hỗ trợ Email + mã OTP 6 chữ số & Đăng nhập Google 1 chạm (giữ 100% tương thích Mã kích hoạt EVMX cũ).\n• Mô hình thương mại Hybrid (Gói Lượt cộng dồn HSD 365 ngày + Gói Pro/Studio không giới hạn): hiển thị số dư lượt trực tiếp trên thanh công cụ, xuất lại cùng 1 ảnh trong 24 giờ miễn phí (0 lượt) & lỗi không trừ lượt.\n• Hệ thống Bảo trì & Đồng hồ đếm ngược trực tuyến từ Admin: tự động hiển thị màn hình đếm ngược / banner bảo trì nâng cấp AI, bảo lưu toàn bộ phiên đăng nhập & tự mở lại ứng dụng khi đếm ngược kết thúc.\n• Windows v1.2.3+ nâng cấp tự động qua Delta Hot-Patch (~2.8 MB, 2 giây); macOS cập nhật bản cài đặt hoàn chỉnh v1.3.0 (giữ nguyên dữ liệu & cài đặt cũ).",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS.zip",
-      "sha256": "a330cf27433be6ed3adfb1947f6fe44c100c56dab0a7b5696c66410ac6378274",
-      "bytes": 55049655,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.0/EvoMax-v1.3.0-macOS.zip",
+      "sha256": "ecd8a1fd6632eeca4aac9ee9d59083c8644c0b231ec143efb1031f4421639c3d",
+      "bytes": 55166441,
       "patch": {
-        "min_shell_version": "1.2.4",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS-patch.zip",
-        "sha256": "1be17c67a28fe5a76646b11bf82637fc7c422a858ad9cb1d6b6a4aef830621dc",
-        "bytes": 2306335
+        "min_shell_version": "1.3.0",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.0/EvoMax-v1.3.0-macOS-patch.zip",
+        "sha256": "6b42c18a5223cd3b95c75298ba472fc66f3fde46200e824de05c0e62db908a48",
+        "bytes": 2324143
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-Windows.zip",
-      "sha256": "2f54ac74b2caac2e8369f7452ab66ae4b2a307e1c6f6857677904e422b497c53",
-      "bytes": 85098357,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.0/EvoMax-v1.3.0-Windows.zip",
+      "sha256": "3edc3d53d7650ed6a6bbe2069a85ad854524c0e3540fc4113158137f9febe3f8",
+      "bytes": 85165593,
       "patch": {
         "min_shell_version": "1.2.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-Windows-patch.zip",
-        "sha256": "8536c2bb430cb2c5af6ebc1d9880549d137b9b2c9bf27b66666f4f03e465c31a",
-        "bytes": 2795084
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.0/EvoMax-v1.3.0-Windows-patch.zip",
+        "sha256": "f5ab4e7c4e904000cd4ef59d85ee15d515934cbbdcf01175ef1eb05c98bae733",
+        "bytes": 2890983
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.2.7/EvoMax-v1.2.7-macOS.zip",
-  "sha256": "a330cf27433be6ed3adfb1947f6fe44c100c56dab0a7b5696c66410ac6378274",
-  "bytes": 55049655,
-  "released_at": "2026-12-08T14:39:22"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.0/EvoMax-v1.3.0-macOS.zip",
+  "sha256": "ecd8a1fd6632eeca4aac9ee9d59083c8644c0b231ec143efb1031f4421639c3d",
+  "bytes": 55166441,
+  "released_at": "2026-12-08T16:10:57"
 }
