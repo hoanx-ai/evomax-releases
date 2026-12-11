@@ -1,37 +1,37 @@
 {
   "app": "EvoMax",
-  "version": "1.3.11",
+  "version": "1.3.12",
   "min_shell_version": "1.3.5",
   "force": true,
-  "notes": "EvoMax v1.3.11 — Bọc bảo mật lõi AI & EvoMax Agent 5 lớp (Hướng 1 · Local RAM-Only Vault): Mã hóa toàn bộ lõi AI NAFNet (.onnx -> .vault AES-256 + HMAC-SHA256) nạp thẳng từ RAM không ghi tệp trần xuống đĩa, tự xóa trắng bộ nhớ sau khi nạp và chặn tải công khai chưa đăng nhập; truyền khóa phiên qua pipe nội bộ --auth-stdin không lộ biến môi trường; bổ sung lá chắn Anti-Import & chống Debugger bảo vệ EvoMax Agent trên cả macOS và Windows.",
+  "notes": "EvoMax v1.3.12 — Khắc phục triệt để lỗi xuất sai kích thước & rơi về 4000×6000 trên Windows (và ảnh NAS/RAW/Crop trên cả macOS): Tự động đọc đúng kích thước máy ảnh gốc 1:1 từ 4 nguồn (Header ảnh gốc EXIF/RAW -> Evoto LibraryImages DB -> _info cache -> bộ giải mã dự phòng), giữ đúng đường dẫn ổ mạng NAS/ổ đĩa Windows, tính chuẩn kích thước cảm biến 1:1 khi crop trong Evoto, hiển thị sẵn kích thước ảnh gốc ngay trên hộp thoại xuất và ghi nhận tức thì mọi kích thước cạnh dài tùy chọn.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.11/EvoMax-v1.3.11-macOS.zip",
-      "sha256": "30521052db0c2dd2eb88e6f27d2402a3c7c6aa5826dfa3be74c21beffb7bcd76",
-      "bytes": 55092882,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS.zip",
+      "sha256": "aef51db359994a8b6fcea113e74ac4164b9e97b49b4a50f44fdde3f448178feb",
+      "bytes": 55114252,
       "patch": {
         "min_shell_version": "1.3.5",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.11/EvoMax-v1.3.11-macOS-patch.zip",
-        "sha256": "1e7c1349b78f856428258ab3e53c3ae76c414e173c18a51f61d57f727612f6b6",
-        "bytes": 2612612
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS-patch.zip",
+        "sha256": "7b6b062370e068afe9a5c347e86aaa69cd0aaca38cc6b6d1219e40c573d7aae1",
+        "bytes": 2634429
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.11/EvoMax-v1.3.11-Windows.zip",
-      "sha256": "873be438041f95ea5a07c2e2112d88e7b5b3473e36f6ccde3e6bad442d46d661",
-      "bytes": 85611498,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-Windows.zip",
+      "sha256": "69e0dd220a186cb89ddc0bdc7adc93451d5c7ac2d1ef448622ba8eec3ee66c85",
+      "bytes": 85637655,
       "patch": {
         "min_shell_version": "1.3.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.11/EvoMax-v1.3.11-Windows-patch.zip",
-        "sha256": "87de9bfa617afd5d6e6069e3183935303c506f2bbe3a84cdc79e4d75832d266b",
-        "bytes": 3442704
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-Windows-patch.zip",
+        "sha256": "25fcbb4084bd97ea4470258b3ca969d385c8c5df3138fd0a4ce709c2a513c801",
+        "bytes": 3466667
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.11/EvoMax-v1.3.11-macOS.zip",
-  "sha256": "30521052db0c2dd2eb88e6f27d2402a3c7c6aa5826dfa3be74c21beffb7bcd76",
-  "bytes": 55092882,
-  "released_at": "2026-12-11T14:56:52"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS.zip",
+  "sha256": "aef51db359994a8b6fcea113e74ac4164b9e97b49b4a50f44fdde3f448178feb",
+  "bytes": 55114252,
+  "released_at": "2026-12-11T16:07:02"
 }
