@@ -1,37 +1,37 @@
 {
   "app": "EvoMax",
-  "version": "1.3.12",
-  "min_shell_version": "1.3.5",
+  "version": "1.3.13",
+  "min_shell_version": "1.3.13",
   "force": true,
-  "notes": "EvoMax v1.3.12 — Khắc phục triệt để lỗi xuất sai kích thước & rơi về 4000×6000 trên Windows (và ảnh NAS/RAW/Crop trên cả macOS): Tự động đọc đúng kích thước máy ảnh gốc 1:1 từ 4 nguồn (Header ảnh gốc EXIF/RAW -> Evoto LibraryImages DB -> _info cache -> bộ giải mã dự phòng), giữ đúng đường dẫn ổ mạng NAS/ổ đĩa Windows, tính chuẩn kích thước cảm biến 1:1 khi crop trong Evoto, hiển thị sẵn kích thước ảnh gốc ngay trên hộp thoại xuất và ghi nhận tức thì mọi kích thước cạnh dài tùy chọn.",
+  "notes": "EvoMax v1.3.13 — Đồng bộ Tài khoản & Đăng nhập toàn hệ thống (Web · macOS · Windows):\n• Đăng nhập trực tiếp bằng Email & Mật khẩu ngay trong ứng dụng macOS & Windows (đồng bộ 1:1 với tài khoản đăng ký trên evo.luvpik.com), giữ nguyên đăng nhập OTP 6 số, Google 1 chạm và Mã kích hoạt EVMX cũ.\n• Hỗ trợ Quên mật khẩu trực tiếp trong App, nút Hiện/Ẩn mật khẩu, ghi nhớ Email lần đăng nhập trước, đồng hồ đếm ngược 40 giây chống gửi trùng OTP/Email và phím tắt Đổi mật khẩu & Quản lý máy ngay trong Cài đặt.\n• Nâng cấp giao diện tài khoản evo.luvpik.com/account: menu tài khoản nhanh trên thanh điều hướng, đo độ mạnh & khớp mật khẩu trực tiếp, nút hiện/ẩn trên mọi ô mật khẩu và tường bảo vệ chống dò mật khẩu (Rate Limit).\n• Windows v1.3.3+ tự cập nhật siêu nhẹ qua gói vá nhanh (~3.5 MB, 2 giây); macOS tự nâng cấp ứng dụng hoàn chỉnh v1.3.13.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS.zip",
-      "sha256": "aef51db359994a8b6fcea113e74ac4164b9e97b49b4a50f44fdde3f448178feb",
-      "bytes": 55114252,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.13/EvoMax-v1.3.13-macOS.zip",
+      "sha256": "d154672270730b0b4cd514b27c6130748ddb1b8e0972eec731ab681fd77e16fe",
+      "bytes": 55154765,
       "patch": {
-        "min_shell_version": "1.3.5",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS-patch.zip",
-        "sha256": "7b6b062370e068afe9a5c347e86aaa69cd0aaca38cc6b6d1219e40c573d7aae1",
-        "bytes": 2634429
+        "min_shell_version": "1.3.13",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.13/EvoMax-v1.3.13-macOS-patch.zip",
+        "sha256": "b3cb1e07635d7498a35302a7d08e197ea9cd80755f15f8aae1f3ed375a325c9b",
+        "bytes": 2634430
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-Windows.zip",
-      "sha256": "69e0dd220a186cb89ddc0bdc7adc93451d5c7ac2d1ef448622ba8eec3ee66c85",
-      "bytes": 85637655,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.13/EvoMax-v1.3.13-Windows.zip",
+      "sha256": "69ccea1c70242fd9424257c513856f3fca86b6399051fede0f22a2b66ea09afd",
+      "bytes": 85666834,
       "patch": {
         "min_shell_version": "1.3.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-Windows-patch.zip",
-        "sha256": "25fcbb4084bd97ea4470258b3ca969d385c8c5df3138fd0a4ce709c2a513c801",
-        "bytes": 3466667
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.13/EvoMax-v1.3.13-Windows-patch.zip",
+        "sha256": "0c478e5a663ef93490dab2ed4008c7339c7e94b909e921d4329c959bad000ce2",
+        "bytes": 3493821
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.12/EvoMax-v1.3.12-macOS.zip",
-  "sha256": "aef51db359994a8b6fcea113e74ac4164b9e97b49b4a50f44fdde3f448178feb",
-  "bytes": 55114252,
-  "released_at": "2026-12-11T16:07:02"
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.3.13/EvoMax-v1.3.13-macOS.zip",
+  "sha256": "d154672270730b0b4cd514b27c6130748ddb1b8e0972eec731ab681fd77e16fe",
+  "bytes": 55154765,
+  "released_at": "2026-12-12T08:22:28"
 }
