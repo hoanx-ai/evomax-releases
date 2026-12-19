@@ -1,38 +1,38 @@
 {
   "app": "EvoMax",
-  "version": "1.4.3",
-  "min_shell_version": "1.4.3",
+  "version": "1.4.4",
+  "min_shell_version": "1.4.4",
   "force": true,
-  "notes": "EvoMax v1.4.3: Gỡ bỏ hoàn toàn Big-LaMa/UNet++/PyTorch cũ và tự dọn ~700MB–1.2GB tệp dư trên máy cũ; giữ đúng 2 tầng an toàn (EvoMax-NAFNet R3 GPU + Alpha thuần toán học cho máy Windows CPU); bỏ đăng nhập Key cũ & làm mới giao diện Đăng nhập (Email/Mật khẩu + OTP 6 số + Google); đo tốc độ xuất thật theo từng máy (bỏ mức giả định 5.5s/ảnh); thêm cảnh báo tự động khi máy dưới cấu hình khuyến nghị.",
+  "notes": "Xuất JPEG 1:1 chất lượng 100%, tối ưu xuất hàng loạt và xác minh chữ ký bản cập nhật.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.3/EvoMax-v1.4.3-macOS.zip",
-      "sha256": "5924990babff506485d4862a6fb28e6e058aa42fc22e3d084570469369b7ebd8",
-      "bytes": 107275448,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.4/EvoMax-v1.4.4-macOS.zip",
+      "sha256": "26dbef170bd1d7af9db0ce14fabd0d79868fa357b4cff24e6a635b0194bba514",
+      "bytes": 107038111,
       "patch": {
-        "min_shell_version": "1.4.3",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.3/EvoMax-v1.4.3-macOS-patch.zip",
-        "sha256": "dbd6b062c57a5b3e033be78cf6981a01b5416ae52dba1c69204ce0db6c1cfb04",
-        "bytes": 2614926
+        "min_shell_version": "1.4.4",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.4/EvoMax-v1.4.4-macOS-patch.zip",
+        "sha256": "f6f7eae9e3b2c0754dd69935d28cf81318e47ca8b957f321a49cc6516252dc26",
+        "bytes": 2684626
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.3/EvoMax-v1.4.3-Windows.zip",
-      "sha256": "dd9414e59cff98cee091340bf0ca679be8027b48d04bc9d20825b8ee8bf706d6",
-      "bytes": 143913544,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.4/EvoMax-v1.4.4-Windows.zip",
+      "sha256": "dd215638651c57bfc17c5fbd055890d121200dac08800f076e5fc66ab7d88b2a",
+      "bytes": 143482932,
       "patch": {
-        "min_shell_version": "1.4.1",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.3/EvoMax-v1.4.3-Windows-patch.zip",
-        "sha256": "1fea2971c479e6ad4a17acdcb6bd022cde561f69c227447a53d84714162b1912",
-        "bytes": 3542490
+        "min_shell_version": "1.4.4",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.4/EvoMax-v1.4.4-Windows-patch.zip",
+        "sha256": "02e5be490b4b277b40c7387c53d678f6c45f1d79fbde40443f7b11270a9d2e12",
+        "bytes": 3628714
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.3/EvoMax-v1.4.3-macOS.zip",
-  "sha256": "5924990babff506485d4862a6fb28e6e058aa42fc22e3d084570469369b7ebd8",
-  "bytes": 107275448,
-  "released_at": "2026-12-18T08:08:34Z",
-  "signature_ed25519": "2LZikrz2QTPO9k+OrSvAOMH6B/HDcjZQTKh6EOXoiUyQ0pr4SSkG0KGaLaBrWFv7tcNQ4UICj0WqUq+OhDM1CQ=="
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.4/EvoMax-v1.4.4-macOS.zip",
+  "sha256": "26dbef170bd1d7af9db0ce14fabd0d79868fa357b4cff24e6a635b0194bba514",
+  "bytes": 107038111,
+  "released_at": "2026-12-19T01:00:38Z",
+  "signature_ed25519": "nfLguMR14n+kTWxskXLK+HyQkbFT98cmoHCX7dcl7oC6Cm7zTm3zyM4WIQKgCeXyGAXtieiDo94CTpklM2uuBw=="
 }
