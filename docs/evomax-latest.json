@@ -1,38 +1,38 @@
 {
   "app": "EvoMax",
-  "version": "1.4.7",
-  "min_shell_version": "1.4.7",
+  "version": "1.4.8",
+  "min_shell_version": "1.4.8",
   "force": false,
-  "notes": "EvoMax 1.4.7 dừng xử lý khi không xác nhận được kết nối với máy chủ. Sau khi có mạng, chờ xác thực lại rồi thử tiếp. Ứng dụng lưu mã giao dịch đang chờ trong 24 giờ để tránh tính trùng lượt khi thử lại cùng ảnh, cùng phiên chỉnh và thiết lập. Giữ nguyên chất lượng và kích thước ảnh. Hãy hoàn tất lô ảnh đang chạy trước khi cài đặt. Trên Mac, tải bộ cài tại https://evo.luvpik.com/download nếu ứng dụng chưa thông báo.",
+  "notes": "Windows sửa lỗi E04 do tệp integrity.json cũ. Hãy đóng EvoMax và cài bộ cài đầy đủ vào đúng thư mục cũ. Cả Mac và Windows xác minh chữ ký model khi nạp và mã hóa dữ liệu hiệu chuẩn mới theo máy. Ứng dụng có thể hiệu chuẩn lại. Giữ nguyên thiết lập xuất ảnh. Hoàn tất lô ảnh đang chạy trước khi cài đặt. Tải tại https://evo.luvpik.com/download nếu chưa nhận thông báo.",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.7/EvoMax-v1.4.7-macOS.zip",
-      "sha256": "bad8004aec3f43d3dd0f868bc287c6b194d6f9ed18149163b8ae8784e4edd86d",
-      "bytes": 107098781,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.8/EvoMax-v1.4.8-macOS.zip",
+      "sha256": "76fd8bbe589af1540ef0dec7ab340d1a1a0fe6370cbd5fa52a98cd8a374d93f8",
+      "bytes": 107111341,
       "patch": {
-        "min_shell_version": "1.4.7",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.7/EvoMax-v1.4.7-macOS-patch.zip",
-        "sha256": "e613342643bcd10481fa8b223950b3d3475c057b8e11b5f7651e1a81a1e1813e",
-        "bytes": 2719948
+        "min_shell_version": "1.4.8",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.8/EvoMax-v1.4.8-macOS-patch.zip",
+        "sha256": "aeb3b801ae4995c0a1f223065c493defc7052320245253d751e71e59d5b13916",
+        "bytes": 2731901
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.7/EvoMax-v1.4.7-Windows.zip",
-      "sha256": "6f4db9a96f08263927a4226c5ebf90f2ec0c4e1aa5d7e51b7c8fad522da49560",
-      "bytes": 143523265,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.8/EvoMax-v1.4.8-Windows.zip",
+      "sha256": "a82861dc2d66d6224aa019585ce6f2e8b127cd8cda38918cbcf439258d7f2d00",
+      "bytes": 143533955,
       "patch": {
-        "min_shell_version": "1.4.7",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.7/EvoMax-v1.4.7-Windows-patch.zip",
-        "sha256": "0252e8af14ab849023431bb0c8a24e80d9a72a93577698d7a020921427b01c96",
-        "bytes": 3667108
+        "min_shell_version": "1.4.8",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.8/EvoMax-v1.4.8-Windows-patch.zip",
+        "sha256": "5ea7442e5837d739add1fc3747e1aeebf92882ebd705dc5e31b2ac0b82f8e955",
+        "bytes": 3680581
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.7/EvoMax-v1.4.7-macOS.zip",
-  "sha256": "bad8004aec3f43d3dd0f868bc287c6b194d6f9ed18149163b8ae8784e4edd86d",
-  "bytes": 107098781,
-  "released_at": "2026-12-19T10:36:35Z",
-  "signature_ed25519": "2CCsPa9qV8FP62vl5Y6x+om3USAYpEilre2TMKAYafMNKVGgIXyIKuS5yYcvvW3ozRTT1XckXBatO5/mqqZ4AA=="
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.4.8/EvoMax-v1.4.8-macOS.zip",
+  "sha256": "76fd8bbe589af1540ef0dec7ab340d1a1a0fe6370cbd5fa52a98cd8a374d93f8",
+  "bytes": 107111341,
+  "released_at": "2026-12-20T01:23:10Z",
+  "signature_ed25519": "ZWsRg7E+gIOEIpoJNHf9SusvsI1JnlMwe9yWh6P6/wnLGz1SYhi0Qdv8TZ5ySzx5zDAFTFx3NnpzT10iQmxRDQ=="
 }
