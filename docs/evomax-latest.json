@@ -1,38 +1,38 @@
 {
   "app": "EvoMax",
-  "version": "1.5.1",
-  "min_shell_version": "1.5.1",
+  "version": "1.5.2",
+  "min_shell_version": "1.5.2",
   "force": true,
-  "notes": "Thêm đặt/đổi mật khẩu trực tiếp trong app (macOS & Windows), đặt lại mật khẩu bằng OTP 6 số ngay màn hình đăng nhập, và quản lý/reset mật khẩu khách & Admin trên web quản trị.",
+  "notes": "Tự động dọn hotfix cũ (v1.3.x/v1.4.x) tránh báo nhầm lỗi bảo mật E07 khi nâng cấp; gia cố bộ cài macOS (.pkg preinstall/postinstall + .dmg -B).",
   "platforms": {
     "mac": {
       "arch": "arm64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.1/EvoMax-v1.5.1-macOS.zip",
-      "sha256": "73f793174d3b084bf52f585f861db34d0f52441c271bbac82b88a99327a7fcdc",
-      "bytes": 107163588,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.2/EvoMax-v1.5.2-macOS.zip",
+      "sha256": "b54ce99679e46af5e62bc1a2c40f82f304762ab3fc9d0f2933e72ca6de01d844",
+      "bytes": 107164590,
       "patch": {
-        "min_shell_version": "1.5.1",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.1/EvoMax-v1.5.1-macOS-patch.zip",
-        "sha256": "965e20a5af47beda47f91b3592d47a21696558b058bb63152cd036ee16867463",
-        "bytes": 2739520
+        "min_shell_version": "1.5.2",
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.2/EvoMax-v1.5.2-macOS-patch.zip",
+        "sha256": "9351a3e41820878bf37b981ca3a75acbf47b4df1b299a89103d1464eaaecbe83",
+        "bytes": 2739522
       }
     },
     "win": {
       "arch": "x64",
-      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.1/EvoMax-v1.5.1-Windows.zip",
-      "sha256": "dca4e8878ed4a0b787465ef46659f2d9feb87413ed571941829cad51fd9b1870",
-      "bytes": 143570468,
+      "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.2/EvoMax-v1.5.2-Windows.zip",
+      "sha256": "2a4900f2da56aabe04fef9a26e6ad5b9310121643460e7d5d82502a7e69b30b8",
+      "bytes": 143569870,
       "patch": {
         "min_shell_version": "1.4.10",
-        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.1/EvoMax-v1.5.1-Windows-patch.zip",
-        "sha256": "bdf6e0f2207fea419fa56f69fdfe9b556fb785abeca8ed25ed48bbe59d0f01dd",
-        "bytes": 3738886
+        "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.2/EvoMax-v1.5.2-Windows-patch.zip",
+        "sha256": "fd68b6add250be7c8d666b73da59949e75765378d26130997fd8c61718e9a678",
+        "bytes": 3745761
       }
     }
   },
-  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.1/EvoMax-v1.5.1-macOS.zip",
-  "sha256": "73f793174d3b084bf52f585f861db34d0f52441c271bbac82b88a99327a7fcdc",
-  "bytes": 107163588,
-  "released_at": "2026-12-21T01:18:06Z",
-  "signature_ed25519": "jbIIqWrCZrm46IWGOTPPAXi0yJTZHd0dtVTYeyqoyqOc8ptOslFA1XdjpRAKv+eUCqnuf2uDYCGQ7MzlibB/Aw=="
+  "download_url": "https://github.com/hoanx-ai/evomax-releases/releases/download/v1.5.2/EvoMax-v1.5.2-macOS.zip",
+  "sha256": "b54ce99679e46af5e62bc1a2c40f82f304762ab3fc9d0f2933e72ca6de01d844",
+  "bytes": 107164590,
+  "released_at": "2026-12-21T01:54:56Z",
+  "signature_ed25519": "E5c0BkTygJtEByY4aUZGnCs5SJQbVkMeRzU28ehCxPYc8cWiB6+l4tiJoWc3DlCN3ouhdT2KdtqnPUamjP2pAQ=="
 }
